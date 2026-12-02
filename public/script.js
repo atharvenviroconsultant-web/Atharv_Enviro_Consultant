@@ -61,8 +61,8 @@ document.addEventListener('click', (e) => {
 });
 
 // Home Projects Preview rule:
-// - 1 uploaded card -> keep that 1 card visible (and hide extra Read More button)
-// - 2 or more uploaded cards -> show 2 cards on Home + display Read More button to projects.html
+// - Show up to 3 cards on Home
+// - Display Read More button to projects.html when 3 or more projects exist
 function syncHomeProjectsPreview() {
     const homeProjectsGrid = document.getElementById('home-projects-grid');
     if (!homeProjectsGrid) return;
@@ -71,20 +71,12 @@ function syncHomeProjectsPreview() {
     const cards = Array.from(homeProjectsGrid.querySelectorAll('.project-card'));
     const totalUploaded = cards.length;
 
-    if (totalUploaded <= 1) {
-        cards.forEach(card => {
-            card.style.display = '';
-        });
-        if (homeProjectsReadMore) {
-            homeProjectsReadMore.style.display = 'none';
-        }
-    } else {
-        cards.forEach((card, index) => {
-            card.style.display = index < 2 ? '' : 'none';
-        });
-        if (homeProjectsReadMore) {
-            homeProjectsReadMore.style.display = '';
-        }
+    cards.forEach((card, index) => {
+        card.style.display = index < 3 ? '' : 'none';
+    });
+
+    if (homeProjectsReadMore) {
+        homeProjectsReadMore.style.display = totalUploaded >= 3 ? '' : 'none';
     }
 }
 
