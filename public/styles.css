@@ -665,6 +665,10 @@ section {
     gap: 24px;
 }
 
+.projects-grid.home-projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 #home-projects-readmore {
     text-align: center;
     margin-top: 32px;
@@ -994,7 +998,8 @@ footer {
 @media (max-width: 1024px) {
     .footer-top,
     .services-grid,
-    .projects-grid {
+    .projects-grid,
+    .projects-grid.home-projects-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -1083,6 +1088,7 @@ footer {
     .services-grid,
     .home-service-names-grid,
     .projects-grid,
+    .projects-grid.home-projects-grid,
     .footer-top {
         grid-template-columns: 1fr;
     }
