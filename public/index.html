@@ -10,7 +10,7 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="icon" type="image/jpeg" href="./images/logo.jpeg">
     <link rel="shortcut icon" type="image/jpeg" href="./images/logo.jpeg">
-    <link rel="apple-touch-iczon" href="./images/logo.jpeg">
+    <link rel="apple-touch-icon" href="./images/logo.jpeg">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -150,8 +150,7 @@
     </section>
 
     <!-- 3. Projects Short Preview:
-- Currently 1 project uploaded -> keep that 1 card visible on Home
-- Once 2 or more projects are uploaded -> show 2 cards on Home + Read More button -->
+         Shows up to 3 project cards in a 3-column grid; Read More appears when 3 or more projects exist -->
     <section class="projects" id="projects-preview">
         <div class="container">
             <div class="section-header" data-aos="fade-up">
@@ -159,7 +158,7 @@
                 <h2>Projects</h2>
                 <div class="line"></div>
             </div>
-            <div class="projects-grid home-projects-grid" id="home-projects-grid">
+            <div class="projects-grid home-projects-grid" id="home-projects-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
                 <div class="project-card" data-aos="fade-up" data-aos-delay="100">
                     <img src="images/2.jpeg" alt="ETP & Wastewater Systems" class="project-img">
                     <div class="project-info">
@@ -327,6 +326,20 @@
             "om-audit": "O&M & Consultancy"
         };
 
+        function applyThreeColumnGrid() {
+            if (!homeGrid) return;
+            if (window.innerWidth >= 992) {
+                homeGrid.style.gridTemplateColumns = "repeat(3, 1fr)";
+            } else if (window.innerWidth >= 600) {
+                homeGrid.style.gridTemplateColumns = "repeat(2, 1fr)";
+            } else {
+                homeGrid.style.gridTemplateColumns = "1fr";
+            }
+        }
+
+        applyThreeColumnGrid();
+        window.addEventListener("resize", applyThreeColumnGrid);
+
         onSnapshot(collection(db, "projects"), (snapshot) => {
             if (snapshot.empty) {
                 if (readMoreWrap) readMoreWrap.style.display = "none";
@@ -339,8 +352,8 @@
                 return bTime - aTime;
             });
 
-            const limitCount = docs.length >= 2 ? 2 : 1;
-            const visibleDocs = docs.slice(0, limitCount);
+            // Show up to 3 cards in the grid; display Read More once 3 or more projects exist
+            const visibleDocs = docs.slice(0, 3);
 
             homeGrid.replaceChildren();
 
@@ -374,7 +387,7 @@
             });
 
             if (readMoreWrap) {
-                readMoreWrap.style.display = docs.length >= 2 ? "block" : "none";
+                readMoreWrap.style.display = docs.length >= 3 ? "block" : "none";
             }
 
             if (window.AOS) AOS.refresh();
